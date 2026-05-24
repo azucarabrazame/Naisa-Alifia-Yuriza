@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manifestation: Naisa Alifia Yuriza</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f0ea;
+            --border-thick: 4px solid #000;
+            --shadow-hard: 6px 6px 0px #000;
+            /* Palet Warna Neo Brutalism */
+            --yellow: #ffde59;
+            --pink: #ff91e4;
+            --cyan: #00e5ff;
+            --green: #c1ff72;
+            --red: #ff5757;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #000;
+            font-family: 'Space Grotesk', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Kontainer Utama */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--white);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #000;
+            color: var(--white);
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            border: 2px solid #000;
+        }
+
+        h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        /* Highlight Nama Naisa */
+        .highlight {
+            background-color: var(--yellow);
+            padding: 5px 15px;
+            display: inline-block;
+            border: var(--border-thick);
+            transform: rotate(-2deg);
+            margin-top: 10px;
+            box-shadow: 4px 4px 0px #000;
+        }
+
+        /* Grid Timer */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 600px) {
+            .timer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .time-card {
+            border: var(--border-thick);
+            box-shadow: 4px 4px 0px #000;
+            padding: 20px 10px;
+            font-weight: 700;
+        }
+
+        /* Warna-warni tiap kotak */
+        .time-card:nth-child(1) { background-color: var(--pink); }
+        .time-card:nth-child(2) { background-color: var(--cyan); }
+        .time-card:nth-child(3) { background-color: var(--yellow); }
+        .time-card:nth-child(4) { background-color: var(--green); }
+        .time-card:nth-child(5) { background-color: var(--white); }
+        .time-card:nth-child(6) { background-color: var(--white); }
+        .time-card:nth-child(7) { background-color: var(--yellow); grid-column: span 2; }
+
+        .time-card span {
+            display: block;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 5px;
+        }
+
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-top: 3px solid #000;
+            padding-top: 8px;
+            margin-top: 5px;
+        }
+
+        /* Tombol Neo Brutalism */
+        .btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            font-size: 1.1rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            background-color: var(--green);
+            color: #000;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.1s ease;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* Efek ditekan */
+        .btn:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px #000;
+        }
+
+        .btn.running {
+            background-color: var(--red);
+            color: #fff;
+        }
+
+        .btn-reset {
+            background-color: var(--yellow);
+            color: #000;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            padding: 15px;
+        }
+
+        /* Pesan Akhir */
+        .message {
+            margin-top: 40px;
+            padding: 25px;
+            background-color: var(--cyan);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            text-align: left;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            display: none;
+            font-weight: 700;
+            transform: rotate(1deg);
+        }
+
+        .message h3 {
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            border-bottom: 4px solid #000;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="tag">Manifestation: I'm sure Allah will grant it</div>
+    
+    <h1 id="title-text">
+        Married & living happily with <br>
+        <span class="highlight">Naisa Alifia Yuriza</span>
+    </h1>
+    
+    <div class="timer-grid">
+        <div class="time-card"><span id="yrs">00</span><div class="label">Tahun</div></div>
+        <div class="time-card"><span id="mths">00</span><div class="label">Bulan</div></div>
+        <div class="time-card"><span id="wks">00</span><div class="label">Minggu</div></div>
+        <div class="time-card"><span id="days">00</span><div class="label">Hari</div></div>
+        <div class="time-card"><span id="hrs">00</span><div class="label">Jam</div></div>
+        <div class="time-card"><span id="mins">00</span><div class="label">Menit</div></div>
+        <div class="time-card"><span id="secs">00</span><div class="label">Detik</div></div>
+    </div>
+
+    <button id="btn-action" class="btn" onclick="handleAction()">MULAI PERJALANAN (KLIK!)</button>
+
+    <div id="final-words" class="message">
+        <h3>MISSION ACCOMPLISHED!</h3>
+        <p>Waktu udah berhenti dihitung. Angka-angka di atas adalah bukti sejarah berapa lama perjalanan dan manifestasi gue buat akhirnya bisa sah hidup bareng NAY. <br><br><i>Let's start our forever!</i></p>
+        
+        <!-- Tombol Reset Baru -->
+        <button class="btn btn-reset" onclick="resetJourney()">🔄 ULANG DARI NOL (BUAT NGETES)</button>
+    </div>
+</div>
+
+<script>
+    let timerInterval;
+
+    window.onload = function() {
+        const start = localStorage.getItem("startTime");
+        const stop = localStorage.getItem("stopTime");
+
+        if (start) {
+            updateUI(true);
+            if (stop) {
+                renderTime(parseInt(start), parseInt(stop));
+                lockUI();
+            } else {
+                startInterval(parseInt(start));
+            }
+        }
+    };
+
+    function handleAction() {
+        const start = localStorage.getItem("startTime");
+        
+        if (!start) {
+            // Mulai Timer
+            const now = new Date().getTime();
+            localStorage.setItem("startTime", now);
+            updateUI(true);
+            startInterval(now);
+        } else {
+            // Akhiri Timer
+            if(confirm("YAKIN MAU BERHENTI? Pastiin lu klik ini pas udah sah nikah sama Naisa Alifia Yuriza ya!")) {
+                const now = new Date().getTime();
+                localStorage.setItem("stopTime", now);
+                clearInterval(timerInterval);
+                lockUI();
+            }
+        }
+    }
+
+    function updateUI(isRunning) {
+        if (isRunning) {
+            const btn = document.getElementById("btn-action");
+            btn.innerText = "AKHIRI (KLIK PAS UDAH SAH!)";
+            btn.classList.add("running");
+        }
+    }
+
+    function lockUI() {
+        document.getElementById("btn-action").style.display = "none";
+        document.getElementById("title-text").innerHTML = 'FOREVER WITH <br><span class="highlight" style="background-color: var(--pink);">NAISA ALIFIA YURIZA</span>';
+        document.getElementById("final-words").style.display = "block";
+    }
+
+    // Fungsi Reset Baru
+    function resetJourney() {
+        if(confirm("Mau direset dari 00 lagi buat ngetes?")) {
+            // Hapus data di local storage
+            localStorage.removeItem("startTime");
+            localStorage.removeItem("stopTime");
+            
+            // Sembunyikan pesan akhir
+            document.getElementById("final-words").style.display = "none";
+            
+            // Kembalikan tombol utama
+            const btn = document.getElementById("btn-action");
+            btn.style.display = "block";
+            btn.innerText = "MULAI PERJALANAN (KLIK!)";
+            btn.classList.remove("running");
+            
+            // Kembalikan teks judul
+            document.getElementById("title-text").innerHTML = 'Married & living happily with <br><span class="highlight">Naisa Alifia Yuriza</span>';
+            
+            // Reset angka jadi 00 semua
+            document.getElementById("yrs").innerText = "00";
+            document.getElementById("mths").innerText = "00";
+            document.getElementById("wks").innerText = "00";
+            document.getElementById("days").innerText = "00";
+            document.getElementById("hrs").innerText = "00";
+            document.getElementById("mins").innerText = "00";
+            document.getElementById("secs").innerText = "00";
+        }
+    }
+
+    function startInterval(start) {
+        timerInterval = setInterval(() => {
+            renderTime(start, new Date().getTime());
+        }, 1000);
+    }
+
+    function renderTime(start, end) {
+        let diff = end - start;
+        
+        const s = 1000;
+        const m = s * 60;
+        const h = m * 60;
+        const d = h * 24;
+        const w = d * 7;
+        const y = d * 365.25;
+        
+        const years = Math.floor(diff / y); diff %= y;
+        const months = Math.floor(diff / (d * 30.44)); diff %= (d * 30.44);
+        const weeks = Math.floor(diff / w); diff %= w;
+        const days = Math.floor(diff / d); diff %= d;
+        const hours = Math.floor(diff / h); diff %= h;
+        const minutes = Math.floor(diff / m); diff %= m;
+        const seconds = Math.floor(diff / s);
+
+        document.getElementById("yrs").innerText = years.toString().padStart(2, '0');
+        document.getElementById("mths").innerText = months.toString().padStart(2, '0');
+        document.getElementById("wks").innerText = weeks.toString().padStart(2, '0');
+        document.getElementById("days").innerText = days.toString().padStart(2, '0');
+        document.getElementById("hrs").innerText = hours.toString().padStart(2, '0');
+        document.getElementById("mins").innerText = minutes.toString().padStart(2, '0');
+        document.getElementById("secs").innerText = seconds.toString().padStart(2, '0');
+    }
+</script>
+
+</body>
+</html>
